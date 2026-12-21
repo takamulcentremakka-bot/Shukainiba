@@ -1,467 +1,406 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>علشان بلدك يا مغترب | إعمار الشكينيبة</title>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #146c43;
-      --primary-dark: #0f5132;
-      --bg: #f4f6f5;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-    }
-    * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
-    body { margin: 0; background-color: var(--bg); color: var(--text); }
-    
-    header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      text-align: center;
-      padding: 45px 20px 65px;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 5px 16px;
-      border-radius: 20px;
-      font-size: 13px;
-      margin-bottom: 12px;
-    }
-    header h1 { margin: 0 0 8px; font-size: 32px; font-weight: 800; }
-    header p { margin: 0; font-size: 15px; opacity: 0.9; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>علشان بلدك يا مغترب | إعمار الشكينيبة</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #146c43;
+            --primary-dark: #0f5132;
+            --primary-light: #e8f5e9;
+            --bg-body: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --danger: #dc2626;
+            --warning-bg: #fef3c7;
+            --warning-text: #92400e;
+            --success-bg: #dcfce7;
+            --success-text: #166534;
+        }
 
-    .container {
-      max-width: 850px;
-      margin: -35px auto 40px;
-      padding: 0 16px;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
 
-    .card {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-      border: 1px solid var(--border);
-    }
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .card-title { font-size: 18px; font-weight: 700; margin: 0; color: var(--primary-dark); }
-    
-    select, input {
-      padding: 10px 14px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 14px;
-      outline: none;
-    }
-    select:focus, input:focus { border-color: var(--primary); }
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-      text-align: center;
-      margin-bottom: 18px;
-    }
-    .stat-box label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
-    .stat-box .value { font-size: 22px; font-weight: 800; color: var(--primary); }
-    .stat-box .value.dark { color: var(--text); }
+        /* Header */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            text-align: center;
+            padding: 40px 20px 70px;
+        }
 
-    .progress-wrap {
-      background: #e9ecef;
-      border-radius: 10px;
-      height: 12px;
-      overflow: hidden;
-      margin-bottom: 8px;
-    }
-    .progress-bar {
-      background: var(--primary);
-      height: 100%;
-      width: 0%;
-      transition: width 0.5s ease;
-    }
-    .remaining-text { font-size: 13px; color: var(--muted); text-align: left; }
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
 
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    th, td { padding: 12px; text-align: right; border-bottom: 1px solid var(--border); font-size: 15px; }
-    th { color: var(--muted); font-weight: 600; font-size: 13px; }
-    .empty-msg { text-align: center; color: var(--muted); padding: 25px 10px; font-size: 14px; }
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
 
-    .admin-toggle {
-      background: none;
-      border: none;
-      color: var(--primary-dark);
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 0;
-    }
-    .admin-panel { display: none; margin-top: 18px; padding-top: 18px; border-top: 1px dashed var(--border); }
-    .form-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-    .form-row input { flex: 1; min-width: 160px; }
-    
-    .btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 14px;
-    }
-    .btn:hover { background: var(--primary-dark); }
-    .btn-danger { background: #dc2626; padding: 5px 10px; font-size: 12px; }
-    .btn-danger:hover { background: #b91c1c; }
-    .btn-secondary { background: #4b5563; }
+        .hero p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
 
-    .status-badge {
-      font-size: 12px;
-      padding: 4px 12px;
-      border-radius: 12px;
-      background: #fef3c7;
-      color: #92400e;
-      font-weight: 600;
-    }
-    .status-badge.connected { background: #d1fae5; color: #065f46; }
+        /* Container */
+        .container {
+            max-width: 820px;
+            margin: -45px auto 0;
+            padding: 0 16px;
+        }
 
-    footer {
-      text-align: center;
-      padding: 25px 15px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-    }
-    footer strong { color: var(--primary-dark); }
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+        }
 
-    @media (max-width: 600px) {
-      .stats-grid { grid-template-columns: 1fr; gap: 10px; }
-      header h1 { font-size: 25px; }
-    }
-  </style>
-</head>
-<body>
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
 
-  <header>
-    <div class="badge">مبادرة أهلية شهرية</div>
-    <h1>علشان بلدك يا مغترب</h1>
-    <p>معاً لإعمار الشكينيبة — مساهمة شهرية تصنع أثراً مستداماً</p>
-  </header>
+        .card-title h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
 
-  <div class="container">
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <h2 class="card-title">حصيلة المبادرة</h2>
-          <small style="color: var(--muted);">الشهر الحالي</small>
-        </div>
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <span id="dbStatus" class="status-badge">جاري الاتصال...</span>
-          <select id="monthSelect"></select>
-        </div>
-      </div>
+        .card-title span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
 
-      <div class="stats-grid">
-        <div class="stat-box">
-          <label>إجمالي المحصل</label>
-          <div class="value" id="totalCollected">0 ج.س</div>
-        </div>
-        <div class="stat-box">
-          <label>الهدف الشهري</label>
-          <div class="value dark" id="monthlyTarget">12,000,000 ج.س</div>
-        </div>
-        <div class="stat-box">
-          <label>نسبة الإنجاز</label>
-          <div class="value" id="progressPercent">0%</div>
-        </div>
-      </div>
+        /* Controls & Status */
+        .controls-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
 
-      <div class="progress-wrap">
-        <div class="progress-bar" id="progressBar"></div>
-      </div>
-      <div class="remaining-text" id="remainingText">المتبقي لتحقيق الهدف: 12,000,000 ج.س</div>
-    </div>
+        select.month-select {
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+            background-color: #fff;
+            cursor: pointer;
+            outline: none;
+        }
 
-    <div class="card">
-      <div class="card-header">
-        <h2 class="card-title">مساهمات الأعضاء</h2>
-        <span id="membersCount" style="font-size: 13px; color: var(--muted);">0 عضو</span>
-      </div>
+        .status-pill {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
 
-      <div style="overflow-x: auto;">
-        <table>
-          <thead>
-            <tr>
-              <th style="width: 50px;">#</th>
-              <th>اسم العضو</th>
-              <th>المساهمة الفعلية</th>
-              <th id="actionCol" style="display: none; width: 80px;">إجراء</th>
-            </tr>
-          </thead>
-          <tbody id="contributionsBody">
-            <tr><td colspan="3" class="empty-msg">جاري تحميل البيانات...</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p style="font-size: 12px; color: var(--muted); margin-top: 15px; margin-bottom: 0;">
-        تُعرض المساهمات المسجلة لهذا الشهر، ويمكن تغيير الشهر من القائمة أعلاه.
-      </p>
-    </div>
+        .status-connecting {
+            background: var(--warning-bg);
+            color: var(--warning-text);
+        }
 
-    <div class="card">
-      <button class="admin-toggle" id="toggleAdminBtn">◀ دخول مسؤول المبادرة</button>
+        .status-connected {
+            background: var(--success-bg);
+            color: var(--success-text);
+        }
 
-      <div class="admin-panel" id="loginPanel">
-        <div class="form-row">
-          <input type="password" id="adminPassword" placeholder="أدخل كلمة مرور المسؤول" autocomplete="current-password" />
-          <button class="btn" id="loginBtn">تسجيل الدخول</button>
-        </div>
-        <small id="loginError" style="color: #dc2626; display: none;">كلمة المرور غير صحيحة!</small>
-      </div>
+        .status-local {
+            background: #e0f2fe;
+            color: #075985;
+        }
 
-      <div class="admin-panel" id="dashboardPanel">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-          <strong style="color: var(--primary-dark);">لوحة إدارة المساهمات</strong>
-          <button class="btn btn-secondary" id="logoutBtn" style="padding: 5px 12px; font-size: 12px;">تسجيل خروج</button>
-        </div>
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
 
-        <div class="form-row">
-          <input type="text" id="memberName" placeholder="اسم العضو المساهم" />
-          <input type="number" id="memberAmount" placeholder="المبلغ (ج.س)" />
-          <button class="btn" id="addContributionBtn">إضافة المساهمة</button>
-        </div>
+        .stat-box {
+            padding: 12px;
+            border-radius: 12px;
+            background: #f8fafc;
+        }
 
-        <div class="form-row" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border);">
-          <input type="number" id="newTargetInput" placeholder="تعديل الهدف الشهري (ج.س)" />
-          <button class="btn btn-secondary" id="updateTargetBtn">تحديث الهدف</button>
-        </div>
-      </div>
-    </div>
-  </div>
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
 
-  <footer>
-    <div>مبادرة علشان بلدك يا مغترب • إعمار الشكينيبة</div>
-    <div>جميع الحقوق محفوظة لعام 2027 &copy; | <strong>مهدي عبدالباقي إبراهيم</strong></div>
-  </footer>
-  <script type="module">
-    import { initializeApp } from "https://gstatic.com";
-    import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot } from "https://gstatic.com";
+        .stat-value {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
 
-    // ضع بيانات مشروعك من Firebase هنا
-    const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "https://firebaseapp.com",
-      projectId: "index-ba854",
-      storageBucket: "https://appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
-    };
+        .stat-value.highlight {
+            color: var(--primary);
+        }
 
-    const ADMIN_PASS = "2027";
+        /* Progress Bar */
+        .progress-wrapper {
+            background: #e2e8f0;
+            height: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
 
-    let db = null;
-    let isCloudConnected = false;
-    let isAdmin = false;
-    let currentTarget = 12000000;
-    let contributions = [];
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #22c55e);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
 
-    const monthSelect = document.getElementById("monthSelect");
-    const months = ["2026-12", "2027-01", "2027-02", "2027-03", "2027-04", "2027-05", "2027-06"];
-    const monthNames = {
-      "2026-12": "ديسمبر 2026",
-      "2027-01": "يناير 2027",
-      "2027-02": "فبراير 2027",
-      "2027-03": "مارس 2027",
-      "2027-04": "أبريل 2027",
-      "2027-05": "مايو 2027",
-      "2027-06": "يونيو 2027"
-    };
+        .remaining-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
 
-    months.forEach(m => {
-      const opt = document.createElement("option");
-      opt.value = m;
-      opt.textContent = monthNames[m] || m;
-      monthSelect.appendChild(opt);
-    });
+        /* Table */
+        .table-responsive {
+            overflow-x: auto;
+        }
 
-    const statusBadge = document.getElementById("dbStatus");
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+        }
 
-    function renderUI() {
-      const selectedMonth = monthSelect.value;
-      const monthItems = contributions.filter(c => c.month === selectedMonth);
+        th, td {
+            padding: 14px 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
 
-      const total = monthItems.reduce((sum, item) => sum + Number(item.amount || 0), 0);
-      const percent = currentTarget > 0 ? Math.min(100, Math.round((total / currentTarget) * 100)) : 0;
-      const remaining = Math.max(0, currentTarget - total);
+        th {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            background: #f8fafc;
+        }
 
-      document.getElementById("totalCollected").textContent = total.toLocaleString() + " ج.س";
-      document.getElementById("monthlyTarget").textContent = currentTarget.toLocaleString() + " ج.س";
-      document.getElementById("progressPercent").textContent = percent + "%";
-      document.getElementById("progressBar").style.width = percent + "%";
-      document.getElementById("remainingText").textContent = "المتبقي لتحقيق الهدف: " + remaining.toLocaleString() + " ج.س";
-      document.getElementById("membersCount").textContent = monthItems.length + " عضو";
+        td {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
 
-      const tbody = document.getElementById("contributionsBody");
-      const actionCol = document.getElementById("actionCol");
-      actionCol.style.display = isAdmin ? "table-cell" : "none";
+        .amount-cell {
+            color: var(--primary);
+            font-weight: 700;
+        }
 
-      if (monthItems.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="${isAdmin ? 4 : 3}" class="empty-msg">لا توجد مساهمات مسجلة لهذا الشهر حتى الآن.</td></tr>`;
-        return;
-      }
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
 
-      tbody.innerHTML = monthItems.map((item, index) => `
-        <tr>
-          <td>${index + 1}</td>
-          <td><strong>${item.name}</strong></td>
-          <td>${Number(item.amount).toLocaleString()} ج.س</td>
-          ${isAdmin ? `<td><button class="btn btn-danger" onclick="deleteItem('${item.id}')">حذف</button></td>` : ""}
-        </tr>
-      `).join("");
-    }
+        .table-note {
+            margin-top: 14px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
 
-    function initApp() {
-      const localData = JSON.parse(localStorage.getItem("shukainiba_data") || "[]");
-      const localTarget = Number(localStorage.getItem("shukainiba_target") || 12000000);
-      contributions = localData;
-      currentTarget = localTarget;
-      renderUI();
+        /* Admin Trigger Card */
+        .admin-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
 
-      if (firebaseConfig.apiKey === "YOUR_API_KEY") {
-        statusBadge.textContent = "وضع محلي (أدخل مفاتيح Firebase للمزامنة)";
-        return;
-      }
+        .admin-bar:hover {
+            background: #f8fafc;
+        }
 
-      try {
-        const app = initializeApp(firebaseConfig);
-        db = getFirestore(app);
+        .admin-trigger-btn {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            width: 100%;
+            text-align: right;
+        }
 
-        onSnapshot(collection(db, "shukainiba_contributions"), (snapshot) => {
-          isCloudConnected = true;
-          statusBadge.textContent = "متصل سحابياً";
-          statusBadge.classList.add("connected");
-          contributions = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-          localStorage.setItem("shukainiba_data", JSON.stringify(contributions));
-          renderUI();
-        }, (error) => {
-          statusBadge.textContent = "خطأ في الاتصال السحابي";
-          statusBadge.classList.remove("connected");
-        });
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            border-top: 2px solid var(--primary);
+        }
 
-        onSnapshot(doc(db, "shukainiba_settings", "config"), (docSnap) => {
-          if (docSnap.exists() && docSnap.data().target) {
-            currentTarget = Number(docSnap.data().target);
-            localStorage.setItem("shukainiba_target", currentTarget);
-            renderUI();
-          }
-        });
-      } catch (e) {
-        statusBadge.textContent = "وضع محلي";
-      }
-    }
+        .admin-panel.active {
+            display: block;
+        }
 
-    const toggleAdminBtn = document.getElementById("toggleAdminBtn");
-    const loginPanel = document.getElementById("loginPanel");
-    const dashboardPanel = document.getElementById("dashboardPanel");
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
 
-    toggleAdminBtn.addEventListener("click", () => {
-      if (isAdmin) {
-        dashboardPanel.style.display = dashboardPanel.style.display === "block" ? "none" : "block";
-      } else {
-        loginPanel.style.display = loginPanel.style.display === "block" ? "none" : "block";
-      }
-    });
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
 
-    document.getElementById("loginBtn").addEventListener("click", () => {
-      const pass = document.getElementById("adminPassword").value;
-      const err = document.getElementById("loginError");
-      if (pass === ADMIN_PASS) {
-        isAdmin = true;
-        err.style.display = "none";
-        document.getElementById("adminPassword").value = "";
-        loginPanel.style.display = "none";
-        dashboardPanel.style.display = "block";
-        toggleAdminBtn.textContent = "▼ لوحة مسؤول المبادرة (مُفعّل)";
-        renderUI();
-      } else {
-        err.style.display = "block";
-      }
-    });
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
 
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      isAdmin = false;
-      dashboardPanel.style.display = "none";
-      toggleAdminBtn.textContent = "◀ دخول مسؤول المبادرة";
-      renderUI();
-    });
+        input[type="text"],
+        input[type="number"],
+        input[type="password"] {
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            outline: none;
+            width: 100%;
+        }
 
-    document.getElementById("addContributionBtn").addEventListener("click", async () => {
-      const name = document.getElementById("memberName").value.trim();
-      const amount = Number(document.getElementById("memberAmount").value);
-      const month = monthSelect.value;
+        input:focus {
+            border-color: var(--primary);
+        }
 
-      if (!name || amount <= 0) {
-        alert("يرجى إدخال اسم العضو ومبلغ صحيح.");
-        return;
-      }
+        .btn {
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
 
-      const newItem = { name, amount, month, createdAt: Date.now() };
+        .btn:hover {
+            opacity: 0.9;
+        }
 
-      if (isCloudConnected && db) {
-        await addDoc(collection(db, "shukainiba_contributions"), newItem);
-      } else {
-        newItem.id = "local_" + Date.now();
-        contributions.push(newItem);
-        localStorage.setItem("shukainiba_data", JSON.stringify(contributions));
-        renderUI();
-      }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
 
-      document.getElementById("memberName").value = "";
-      document.getElementById("memberAmount").value = "";
-    });
+        .btn-secondary {
+            background: #e2e8f0;
+            color: var(--text-main);
+        }
 
-    document.getElementById("updateTargetBtn").addEventListener("click", async () => {
-      const val = Number(document.getElementById("newTargetInput").value);
-      if (val <= 0) return;
-      currentTarget = val;
-      localStorage.setItem("shukainiba_target", currentTarget);
-      renderUI();
+        .btn-danger {
+            background: #fee2e2;
+            color: var(--danger);
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
 
-      if (isCloudConnected && db) {
-        await setDoc(doc(db, "shukainiba_settings", "config"), { target: currentTarget });
-      }
-      document.getElementById("newTargetInput").value = "";
-    });
+        .admin-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
 
-    window.deleteItem = async (id) => {
-      if (!confirm("هل أنت متأكد من حذف هذه المساهمة؟")) return;
-      if (isCloudConnected && db && !id.startsWith("local_")) {
-        await deleteDoc(doc(db, "shukainiba_contributions", id));
-      } else {
-        contributions = contributions.filter(c => c.id !== id);
-        localStorage.setItem("shukainiba_data", JSON.stringify(contributions));
-        renderUI();
-      }
-    };
+        .admin-box {
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
 
-    monthSelect.addEventListener("change", renderUI);
-    initApp();
-  </script>
-</body>
-</html>
+        .admin-box h3 {
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 16px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-box h3 {
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .modal-box p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
