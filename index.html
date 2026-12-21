@@ -18,7 +18,6 @@
     * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
     body { margin: 0; background-color: var(--bg); color: var(--text); }
     
-    /* الهيدر */
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
@@ -37,14 +36,12 @@
     header h1 { margin: 0 0 8px; font-size: 32px; font-weight: 800; }
     header p { margin: 0; font-size: 15px; opacity: 0.9; }
 
-    /* الحاوية الرئيسية */
     .container {
       max-width: 850px;
       margin: -35px auto 40px;
       padding: 0 16px;
     }
 
-    /* البطاقات */
     .card {
       background: var(--card);
       border-radius: 14px;
@@ -72,7 +69,6 @@
     }
     select:focus, input:focus { border-color: var(--primary); }
 
-    /* الإحصائيات */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -84,7 +80,6 @@
     .stat-box .value { font-size: 22px; font-weight: 800; color: var(--primary); }
     .stat-box .value.dark { color: var(--text); }
 
-    /* شريط التقدم */
     .progress-wrap {
       background: #e9ecef;
       border-radius: 10px;
@@ -100,13 +95,11 @@
     }
     .remaining-text { font-size: 13px; color: var(--muted); text-align: left; }
 
-    /* الجدول */
     table { width: 100%; border-collapse: collapse; margin-top: 10px; }
     th, td { padding: 12px; text-align: right; border-bottom: 1px solid var(--border); font-size: 15px; }
     th { color: var(--muted); font-weight: 600; font-size: 13px; }
     .empty-msg { text-align: center; color: var(--muted); padding: 25px 10px; font-size: 14px; }
 
-    /* قسم المسؤول */
     .admin-toggle {
       background: none;
       border: none;
@@ -140,14 +133,14 @@
 
     .status-badge {
       font-size: 12px;
-      padding: 3px 10px;
+      padding: 4px 12px;
       border-radius: 12px;
       background: #fef3c7;
       color: #92400e;
+      font-weight: 600;
     }
     .status-badge.connected { background: #d1fae5; color: #065f46; }
 
-    /* التذييل */
     footer {
       text-align: center;
       padding: 25px 15px;
@@ -172,7 +165,6 @@
   </header>
 
   <div class="container">
-    <!-- بطاقة الحصيلة -->
     <div class="card">
       <div class="card-header">
         <div>
@@ -206,7 +198,6 @@
       <div class="remaining-text" id="remainingText">المتبقي لتحقيق الهدف: 12,000,000 ج.س</div>
     </div>
 
-    <!-- بطاقة مساهمات الأعضاء -->
     <div class="card">
       <div class="card-header">
         <h2 class="card-title">مساهمات الأعضاء</h2>
@@ -233,11 +224,9 @@
       </p>
     </div>
 
-    <!-- بطاقة دخول المسؤول -->
     <div class="card">
       <button class="admin-toggle" id="toggleAdminBtn">◀ دخول مسؤول المبادرة</button>
 
-      <!-- نموذج تسجيل الدخول -->
       <div class="admin-panel" id="loginPanel">
         <div class="form-row">
           <input type="password" id="adminPassword" placeholder="أدخل كلمة مرور المسؤول" autocomplete="current-password" />
@@ -246,7 +235,6 @@
         <small id="loginError" style="color: #dc2626; display: none;">كلمة المرور غير صحيحة!</small>
       </div>
 
-      <!-- لوحة تحكم المسؤول بعد الدخول -->
       <div class="admin-panel" id="dashboardPanel">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
           <strong style="color: var(--primary-dark);">لوحة إدارة المساهمات</strong>
@@ -269,25 +257,22 @@
 
   <footer>
     <div>مبادرة علشان بلدك يا مغترب • إعمار الشكينيبة</div>
-    <div>جميع الحقوق محفوظة لعام 2027 &copy; | توقيع: <strong>مهدي عبدالباقي إبراهيم</strong></div>
+    <div>جميع الحقوق محفوظة لعام 2027 &copy; | <strong>مهدي عبدالباقي إبراهيم</strong></div>
   </footer>
-
-  <!-- مكتبات Firebase -->
   <script type="module">
     import { initializeApp } from "https://gstatic.com";
-    import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, where } from "https://gstatic.com";
+    import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot } from "https://gstatic.com";
 
-    // إعدادات قاعدة البيانات (استبدلها بإعدادات مشروعك إذا لزم الأمر)
+    // ضع بيانات مشروعك من Firebase هنا
     const firebaseConfig = {
-      apiKey: "AIzaSyDummyKeyReplaceWithYours",
+      apiKey: "YOUR_API_KEY",
       authDomain: "https://firebaseapp.com",
       projectId: "index-ba854",
       storageBucket: "https://appspot.com",
-      messagingSenderId: "123456789",
-      appId: "1:123456789:web:abcdef123456"
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
     };
 
-    // كلمة مرور المسؤول (يمكنك تغييرها هنا)
     const ADMIN_PASS = "2027";
 
     let db = null;
@@ -296,6 +281,187 @@
     let currentTarget = 12000000;
     let contributions = [];
 
-    // تهيئة الأشهر
     const monthSelect = document.getElementById("monthSelect");
-    const months = [
+    const months = ["2026-12", "2027-01", "2027-02", "2027-03", "2027-04", "2027-05", "2027-06"];
+    const monthNames = {
+      "2026-12": "ديسمبر 2026",
+      "2027-01": "يناير 2027",
+      "2027-02": "فبراير 2027",
+      "2027-03": "مارس 2027",
+      "2027-04": "أبريل 2027",
+      "2027-05": "مايو 2027",
+      "2027-06": "يونيو 2027"
+    };
+
+    months.forEach(m => {
+      const opt = document.createElement("option");
+      opt.value = m;
+      opt.textContent = monthNames[m] || m;
+      monthSelect.appendChild(opt);
+    });
+
+    const statusBadge = document.getElementById("dbStatus");
+
+    function renderUI() {
+      const selectedMonth = monthSelect.value;
+      const monthItems = contributions.filter(c => c.month === selectedMonth);
+
+      const total = monthItems.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+      const percent = currentTarget > 0 ? Math.min(100, Math.round((total / currentTarget) * 100)) : 0;
+      const remaining = Math.max(0, currentTarget - total);
+
+      document.getElementById("totalCollected").textContent = total.toLocaleString() + " ج.س";
+      document.getElementById("monthlyTarget").textContent = currentTarget.toLocaleString() + " ج.س";
+      document.getElementById("progressPercent").textContent = percent + "%";
+      document.getElementById("progressBar").style.width = percent + "%";
+      document.getElementById("remainingText").textContent = "المتبقي لتحقيق الهدف: " + remaining.toLocaleString() + " ج.س";
+      document.getElementById("membersCount").textContent = monthItems.length + " عضو";
+
+      const tbody = document.getElementById("contributionsBody");
+      const actionCol = document.getElementById("actionCol");
+      actionCol.style.display = isAdmin ? "table-cell" : "none";
+
+      if (monthItems.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${isAdmin ? 4 : 3}" class="empty-msg">لا توجد مساهمات مسجلة لهذا الشهر حتى الآن.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = monthItems.map((item, index) => `
+        <tr>
+          <td>${index + 1}</td>
+          <td><strong>${item.name}</strong></td>
+          <td>${Number(item.amount).toLocaleString()} ج.س</td>
+          ${isAdmin ? `<td><button class="btn btn-danger" onclick="deleteItem('${item.id}')">حذف</button></td>` : ""}
+        </tr>
+      `).join("");
+    }
+
+    function initApp() {
+      const localData = JSON.parse(localStorage.getItem("shukainiba_data") || "[]");
+      const localTarget = Number(localStorage.getItem("shukainiba_target") || 12000000);
+      contributions = localData;
+      currentTarget = localTarget;
+      renderUI();
+
+      if (firebaseConfig.apiKey === "YOUR_API_KEY") {
+        statusBadge.textContent = "وضع محلي (أدخل مفاتيح Firebase للمزامنة)";
+        return;
+      }
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+
+        onSnapshot(collection(db, "shukainiba_contributions"), (snapshot) => {
+          isCloudConnected = true;
+          statusBadge.textContent = "متصل سحابياً";
+          statusBadge.classList.add("connected");
+          contributions = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+          localStorage.setItem("shukainiba_data", JSON.stringify(contributions));
+          renderUI();
+        }, (error) => {
+          statusBadge.textContent = "خطأ في الاتصال السحابي";
+          statusBadge.classList.remove("connected");
+        });
+
+        onSnapshot(doc(db, "shukainiba_settings", "config"), (docSnap) => {
+          if (docSnap.exists() && docSnap.data().target) {
+            currentTarget = Number(docSnap.data().target);
+            localStorage.setItem("shukainiba_target", currentTarget);
+            renderUI();
+          }
+        });
+      } catch (e) {
+        statusBadge.textContent = "وضع محلي";
+      }
+    }
+
+    const toggleAdminBtn = document.getElementById("toggleAdminBtn");
+    const loginPanel = document.getElementById("loginPanel");
+    const dashboardPanel = document.getElementById("dashboardPanel");
+
+    toggleAdminBtn.addEventListener("click", () => {
+      if (isAdmin) {
+        dashboardPanel.style.display = dashboardPanel.style.display === "block" ? "none" : "block";
+      } else {
+        loginPanel.style.display = loginPanel.style.display === "block" ? "none" : "block";
+      }
+    });
+
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const pass = document.getElementById("adminPassword").value;
+      const err = document.getElementById("loginError");
+      if (pass === ADMIN_PASS) {
+        isAdmin = true;
+        err.style.display = "none";
+        document.getElementById("adminPassword").value = "";
+        loginPanel.style.display = "none";
+        dashboardPanel.style.display = "block";
+        toggleAdminBtn.textContent = "▼ لوحة مسؤول المبادرة (مُفعّل)";
+        renderUI();
+      } else {
+        err.style.display = "block";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      isAdmin = false;
+      dashboardPanel.style.display = "none";
+      toggleAdminBtn.textContent = "◀ دخول مسؤول المبادرة";
+      renderUI();
+    });
+
+    document.getElementById("addContributionBtn").addEventListener("click", async () => {
+      const name = document.getElementById("memberName").value.trim();
+      const amount = Number(document.getElementById("memberAmount").value);
+      const month = monthSelect.value;
+
+      if (!name || amount <= 0) {
+        alert("يرجى إدخال اسم العضو ومبلغ صحيح.");
+        return;
+      }
+
+      const newItem = { name, amount, month, createdAt: Date.now() };
+
+      if (isCloudConnected && db) {
+        await addDoc(collection(db, "shukainiba_contributions"), newItem);
+      } else {
+        newItem.id = "local_" + Date.now();
+        contributions.push(newItem);
+        localStorage.setItem("shukainiba_data", JSON.stringify(contributions));
+        renderUI();
+      }
+
+      document.getElementById("memberName").value = "";
+      document.getElementById("memberAmount").value = "";
+    });
+
+    document.getElementById("updateTargetBtn").addEventListener("click", async () => {
+      const val = Number(document.getElementById("newTargetInput").value);
+      if (val <= 0) return;
+      currentTarget = val;
+      localStorage.setItem("shukainiba_target", currentTarget);
+      renderUI();
+
+      if (isCloudConnected && db) {
+        await setDoc(doc(db, "shukainiba_settings", "config"), { target: currentTarget });
+      }
+      document.getElementById("newTargetInput").value = "";
+    });
+
+    window.deleteItem = async (id) => {
+      if (!confirm("هل أنت متأكد من حذف هذه المساهمة؟")) return;
+      if (isCloudConnected && db && !id.startsWith("local_")) {
+        await deleteDoc(doc(db, "shukainiba_contributions", id));
+      } else {
+        contributions = contributions.filter(c => c.id !== id);
+        localStorage.setItem("shukainiba_data", JSON.stringify(contributions));
+        renderUI();
+      }
+    };
+
+    monthSelect.addEventListener("change", renderUI);
+    initApp();
+  </script>
+</body>
+</html>
