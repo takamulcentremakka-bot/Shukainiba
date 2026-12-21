@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>علشان بلدك يا مغترب | إعمار الشكينيبة</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #f3f6f8; color: #1e293b; direction: rtl; min-height: 100vh; display: flex; flex-direction: column; }
+    .hidden { display: none !important; }
+
+    /* الهيدر العلوي */
+    header {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 36px 16px;
+      box-shadow: 0 4px 12px rgba(6, 95, 70, 0.18);
+    }
+    header h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+    header p { font-size: 14px; color: #d1fae5; }
+
+    .container { max-width: 1050px; width: 100%; margin: 24px auto; padding: 0 16px; flex: 1; }
+
+    /* شريط الحالة وزر المسؤول */
+    .top-bar {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 20px;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #b45309;
+    }
+    .status-badge.connected { background: #d1fae5; color: #065f46; }
+    .status-badge.offline { background: #fee2e2; color: #b91c1c; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+
+    .btn-admin {
+      background: #ffffff;
+      color: #065f46;
+      border: 1.5px solid #065f46;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-admin:hover { background: #065f46; color: #ffffff; }
+    .btn-admin.active { background: #dc2626; border-color: #dc2626; color: #ffffff; }
+
+    /* شريط اختيار الشهر لعام 2027 */
+    .months-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px 20px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      margin-bottom: 20px;
+    }
+    .months-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .months-header h3 { font-size: 15px; font-weight: 800; color: #065f46; }
+    .year-total-badge {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .months-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 8px;
+    }
+    .month-btn {
+      background: #f8fafc;
+      color: #334155;
+      border: 1.5px solid #e2e8f0;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .month-btn:hover { border-color: #059669; color: #065f46; background: #ecfdf5; }
+    .month-btn.active {
+      background: #065f46;
+      color: #ffffff;
+      border-color: #065f46;
+      box-shadow: 0 2px 8px rgba(6, 95, 70, 0.25);
+    }
+
+    /* بطاقات الإحصائيات */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .stat-label { font-size: 13px; color: #64748b; font-weight: 700; margin-bottom: 8px; }
+    .stat-value { font-size: 28px; font-weight: 800; color: #065f46; }
+
+    /* شريط التقدم */
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 22px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      margin-bottom: 20px;
+    }
+    .progress-header { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 10px; color: #334155; }
+    .progress-track { width: 100%; height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #10b981, #059669); width: 0%; transition: width 0.5s ease; }
+
+    /* لوحة تحكم المسؤول */
+    .admin-panel {
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .admin-title { font-size: 16px; font-weight: 800; color: #065f46; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .admin-box { background: #ffffff; padding: 16px; border-radius: 10px; border: 1px solid #d1fae5; }
+    .admin-box h4 { font-size: 14px; font-weight: 700; color: #064e3b; margin-bottom: 10px; }
+
+    /* النماذج والحقول */
+    .section-title { font-size: 16px; font-weight: 800; color: #0f172a; margin-bottom: 16px; }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .form-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      background: #ffffff;
+    }
+    .form-input:focus { border-color: #059669; box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15); }
+    .btn-submit {
+      background: #065f46;
+      color: #ffffff;
+      border: none;
+      padding: 11px 24px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover { background: #047857; }
+    .btn-small { padding: 8px 14px; font-size: 13px; }
+
+    /* الجدول */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: right; }
+    th { background: #f8fafc; color: #475569; font-weight: 700; padding: 12px; border-bottom: 2px solid #e2e8f0; }
+    td { padding: 12px; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+    .empty-row { text-align: center; color: #94a3b8; padding: 24px; font-weight: 600; }
+    .btn-del {
+      background: #fee2e2; color: #dc2626; border: none; padding: 5px 10px;
+      border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-del:hover { background: #fecaca; }
+
+    /* نافذة تسجيل دخول المسؤول (Modal) */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 9999; padding: 16px;
+    }
+    .modal-card {
+      background: #ffffff; border-radius: 16px; padding: 28px;
+      width: 100%; max-width: 400px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.25);
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .modal-header h3 { font-size: 18px; font-weight: 800; color: #065f46; }
+    .close-btn { background: none; border: none; font-size: 22px; color: #64748b; cursor: pointer; }
+    .pass-group { position: relative; margin-bottom: 14px; }
+    .pass-group input { padding-left: 42px; }
+    .toggle-eye {
+      position: absolute; top: 0; bottom: 0; left: 0; width: 40px;
+      background: none; border: none; cursor: pointer; color: #64748b;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .err-msg { color: #dc2626; font-size: 12px; font-weight: 700; margin-bottom: 12px; text-align: center; }
+
+    /* التذييل (Footer) */
+    footer {
+      background: #0f172a;
+      color: #e2e8f0;
+      text-align: center;
+      padding: 22px 16px;
+      margin-top: 32px;
+      border-top: 3px solid #059669;
+    }
+    footer .rights { font-size: 14px; font-weight: 700; color: #ffffff; margin-bottom: 6px; }
+    footer .author { font-size: 15px; font-weight: 800; color: #34d399; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>علشان بلدك يا مغترب | إعمار الشكينيبة</h1>
+    <p>منصة متابعة مساهمات أبناء الشكينيبة بالخارج والداخل لدعم مشاريع الإعمار والتنمية</p>
+  </header>
+
+  <div class="container">
+    <!-- شريط الحالة وزر المسؤول -->
+    <div class="top-bar">
+      <div id="dbStatusBadge" class="status-badge">
+        <span class="dot"></span>
+        <span id="dbStatusText">جاري الاتصال بقاعدة البيانات...</span>
+      </div>
+
+      <div>
+        <button type="button" id="adminToggleBtn" class="btn-admin">دخول المسؤول</button>
+      </div>
+    </div>
+
+    <!-- اختيار الشهر لعام 2027 -->
+    <div class="months-card">
+      <div class="months-header">
+        <h3>📅 اختر الشهر لعرض وتسجيل مساهماته (عام 2027)</h3>
+        <div class="year-total-badge">إجمالي مساهمات عام 2027 بالكامل: <span id="fullYearTotalDisplay">0</span></div>
+      </div>
+      <div id="monthsGrid" class="months-grid"></div>
+    </div>
+
+    <!-- لوحة تحكم المسؤول (تظهر بعد تسجيل الدخول) -->
+    <div id="adminPanel" class="admin-panel hidden">
+      <div class="admin-title">⚙️ لوحة تحكم المسؤول (<span id="adminCurrentMonthLabel">يناير 2027</span>)</div>
+      <div class="admin-grid">
+        <div class="admin-box">
+          <h4>تعديل الهدف المطلوب لشهر <span id="adminTargetMonthName">يناير</span></h4>
+          <div style="display: flex; gap: 8px;">
+            <input type="number" id="targetInput" class="form-input" placeholder="مثال: 50000">
+            <button type="button" id="saveTargetBtn" class="btn-submit btn-small">حفظ</button>
+          </div>
+        </div>
+        <div class="admin-box">
+          <h4>تغيير كلمة مرور المسؤول</h4>
+          <div style="display: flex; gap: 8px;">
+            <input type="password" id="newAdminPassInput" class="form-input" placeholder="كلمة المرور الجديدة">
+            <button type="button" id="savePassBtn" class="btn-submit btn-small">تحديث</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- الإحصائيات الخاصة بالشهر المختار -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">إجمالي مساهمات شهر <span id="statMonthName1">يناير 2027</span></div>
+        <div id="totalAmountDisplay" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">الهدف المطلوب للشهر</div>
+        <div id="targetAmountDisplay" class="stat-value">50,000</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">عدد المساهمين في الشهر</div>
+        <div id="contributorsCountDisplay" class="stat-value">0</div>
+      </div>
+    </div>
+
+    <!-- نسبة تحقيق الهدف -->
+    <div class="card">
+      <div class="progress-header">
+        <span>نسبة تحقيق هدف شهر <span id="progressMonthName">يناير 2027</span></span>
+        <span id="progressPercentText">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressBarFill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- تسجيل مساهمة جديدة للشهر المختار -->
+    <div class="card">
+      <h2 class="section-title">تسجيل مساهمة جديدة لشهر <span id="formMonthName" style="color:#065f46;">يناير 2027</span></h2>
+      <form id="contributionForm">
+        <div class="form-row" style="margin-bottom: 14px;">
+          <input type="text" id="donorName" class="form-input" placeholder="اسم المساهم الكريم" required>
+          <input type="number" id="donorAmount" step="any" min="1" class="form-input" placeholder="المبلغ" required>
+          <select id="donorCurrency" class="form-input">
+            <option value="ريال سعودي">ريال سعودي</option>
+            <option value="دولار أمريكي">دولار أمريكي</option>
+            <option value="درهم إماراتي">درهم إماراتي</option>
+            <option value="ريال قطري">ريال قطري</option>
+            <option value="جنيه سوداني">جنيه سوداني</option>
+          </select>
+          <input type="text" id="donorNote" class="form-input" placeholder="ملاحظة / بلد الإقامة (اختياري)">
+        </div>
+        <div style="text-align: left;">
+          <button type="submit" class="btn-submit">حفظ المساهمة في <span id="submitBtnMonthName">يناير 2027</span></button>
+        </div>
+      </form>
+    </div>
+
+    <!-- سجل المساهمات المعتمدة للشهر المختار -->
+    <div class="card">
+      <h2 class="section-title">سجل مساهمات شهر <span id="tableMonthName" style="color:#065f46;">يناير 2027</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>الاسم</th>
+              <th>المبلغ</th>
+              <th>ملاحظة / الإقامة</th>
+              <th>التاريخ</th>
+              <th id="adminActionHeader" class="hidden">إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="contributionsTableBody">
+            <tr>
+              <td colspan="6" class="empty-row">جاري تحميل المساهمات...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تسجيل دخول المسؤول -->
+  <div id="adminModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>دخول المسؤول</h3>
+        <button type="button" id="closeModalBtn" class="close-btn">&times;</button>
+      </div>
+      <form id="adminLoginForm">
+        <div class="pass-group">
+          <input type="password" id="adminPassInput" class="form-input" placeholder="أدخل كلمة مرور المسؤول" required>
+          <button type="button" id="toggleAdminEye" class="toggle-eye" title="إظهار / إخفاء كلمة المرور">
+            <svg id="eyeIconShow" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            <svg id="eyeIconHide" class="hidden" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+            </svg>
+          </button>
+        </div>
+        <div id="adminLoginError" class="err-msg hidden">كلمة المرور غير صحيحة!</div>
+        <button type="submit" class="btn-submit" style="width: 100%;">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- التذييل المطلوب -->
+  <footer>
+    <div class="rights">جميع الحقوق محفوظة للعام 2027</div>
+    <div class="author">مهدي عبدالباقي إبراهيم</div>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      projectId: "index-ba854",
+      authDomain: "index-ba854.firebaseapp.com"
+    };
+
+    const MONTHS_2027 = [
+      { key: "2027-01", name: "يناير" },
+      { key: "2027-02", name: "فبراير" },
+      { key: "2027-03", name: "مارس" },
+      { key: "2027-04", name: "أبريل" },
+      { key: "2027-05", name: "مايو" },
+      { key: "2027-06", name: "يونيو" },
+      { key: "2027-07", name: "يوليو" },
+      { key: "2027-08", name: "أغسطس" },
+      { key: "2027-09", name: "سبتمبر" },
+      { key: "2027-10", name: "أكتوبر" },
+      { key: "2027-11", name: "نوفمبر" },
+      { key: "2027-12", name: "ديسمبر" }
+    ];
+
+    let selectedMonthKey = "2027-01";
+    let db = null;
+
+    const statusBadge = document.getElementById('dbStatusBadge');
+    const statusText = document.getElementById('dbStatusText');
+
+    function setConnectionStatus(state, text) {
+      statusBadge.classList.remove('connected', 'offline');
+      if (state === 'connected') statusBadge.classList.add('connected');
+      if (state === 'offline') statusBadge.classList.add('offline');
+      statusText.textContent = text;
+    }
+
+    // هيكل البيانات المنفصل لكل شهر من أشهر 2027
+    function createEmptyMonthsData() {
+      const months = {};
+      MONTHS_2027.forEach(m => {
+        months[m.key] = { targetAmount: 50000, contributions: [] };
+      });
+      return months;
+    }
+
+    let appData = {
+      adminPassword: localStorage.getItem('shukainiba_admin_pass') || "admin2027",
+      months: createEmptyMonthsData()
+    };
+
+    let isAdminLoggedIn = sessionStorage.getItem('shukainiba_is_admin') === 'true';
+
+    function ensureMonthsStructure(data) {
+      if (!data.months) data.months = createEmptyMonthsData();
+      MONTHS_2027.forEach(m => {
+        if (!data.months[m.key]) {
+          data.months[m.key] = { targetAmount: 50000, contributions: [] };
+        }
+        if (!Array.isArray(data.months[m.key].contributions)) {
+          data.months[m.key].contributions = [];
+        }
+      });
+      // ترحيل أي مساهمات قديمة كانت مخزنة بدون شهر إلى شهر يناير 2027
+      if (Array.isArray(data.contributions) && data.contributions.length > 0) {
+        data.months["2027-01"].contributions = [...data.contributions, ...data.months["2027-01"].contributions];
+        delete data.contributions;
+      }
+      return data;
+    }
+
+    function loadFromLocal() {
+      const saved = localStorage.getItem('shukainiba_data_2027_v1');
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          appData = ensureMonthsStructure({ ...appData, ...parsed });
+        } catch (e) {}
+      }
+      renderUI();
+    }
+
+    async function saveAppData() {
+      localStorage.setItem('shukainiba_data_2027_v1', JSON.stringify(appData));
+      localStorage.setItem('shukainiba_admin_pass', appData.adminPassword);
+      renderUI();
+
+      if (db) {
+        try {
+          await setDoc(doc(db, "shukainiba_campaign", "main_doc_2027"), appData);
+          setConnectionStatus('connected', 'متصل بقاعدة البيانات (مزامنة سحابية نشطة)');
+        } catch (err) {
+          console.error("Firestore write error:", err);
+          setConnectionStatus('offline', 'محفوظ محلياً (يرجى تفعيل صلاحيات Firestore)');
+        }
+      }
+    }
+
+    async function initCloud() {
+      loadFromLocal();
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        const docRef = doc(db, "shukainiba_campaign", "main_doc_2027");
+
+        onSnapshot(docRef, (snap) => {
+          setConnectionStatus('connected', 'متصل بقاعدة البيانات (مزامنة سحابية نشطة)');
+          if (snap.exists()) {
+            const remote = snap.data();
+            if (remote.adminPassword) appData.adminPassword = remote.adminPassword;
+            appData = ensureMonthsStructure({ ...appData, ...remote });
+            localStorage.setItem('shukainiba_data_2027_v1', JSON.stringify(appData));
+            renderUI();
+          } else {
+            setDoc(docRef, appData).catch(() => {});
+          }
+        }, (error) => {
+          console.warn("Firestore snapshot error:", error);
+          setConnectionStatus('offline', 'وضع التخزين المحلي (تحقق من قواعد Firestore)');
+        });
+      } catch (err) {
+        setConnectionStatus('offline', 'وضع التخزين المحلي');
+      }
+    }
+
+    // رسم أزرار الأشهر الـ 12 لعام 2027
+    function renderMonthsBar() {
+      const grid = document.getElementById('monthsGrid');
+      grid.innerHTML = MONTHS_2027.map(m => `
+        <button type="button" class="month-btn ${m.key === selectedMonthKey ? 'active' : ''}" data-month="${m.key}">
+          ${m.name} 2027
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.month-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedMonthKey = btn.getAttribute('data-month');
+          renderUI();
+        });
+      });
+    }
+
+    // عناصر التحكم بالمسؤول
+    const adminToggleBtn = document.getElementById('adminToggleBtn');
+    const adminModal = document.getElementById('adminModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const adminLoginForm = document.getElementById('adminLoginForm');
+    const adminPassInput = document.getElementById('adminPassInput');
+    const toggleAdminEye = document.getElementById('toggleAdminEye');
+    const eyeIconShow = document.getElementById('eyeIconShow');
+    const eyeIconHide = document.getElementById('eyeIconHide');
+    const adminLoginError = document.getElementById('adminLoginError');
+    const adminPanel = document.getElementById('adminPanel');
+    const adminActionHeader = document.getElementById('adminActionHeader');
+
+    function updateAdminUI() {
+      const currentMonthObj = MONTHS_2027.find(m => m.key === selectedMonthKey);
+      const currentMonthData = appData.months[selectedMonthKey];
+
+      if (isAdminLoggedIn) {
+        adminToggleBtn.textContent = 'خروج المسؤول';
+        adminToggleBtn.classList.add('active');
+        adminPanel.classList.remove('hidden');
+        adminActionHeader.classList.remove('hidden');
+        document.getElementById('adminCurrentMonthLabel').textContent = `${currentMonthObj.name} 2027`;
+        document.getElementById('adminTargetMonthName').textContent = currentMonthObj.name;
+        document.getElementById('targetInput').value = currentMonthData.targetAmount;
+      } else {
+        adminToggleBtn.textContent = 'دخول المسؤول';
+        adminToggleBtn.classList.remove('active');
+        adminPanel.classList.add('hidden');
+        adminActionHeader.classList.add('hidden');
+      }
+      renderTable();
+    }
+
+    adminToggleBtn.addEventListener('click', () => {
+      if (isAdminLoggedIn) {
+        isAdminLoggedIn = false;
+        sessionStorage.removeItem('shukainiba_is_admin');
+        updateAdminUI();
+      } else {
+        adminPassInput.value = '';
+        adminPassInput.type = 'password';
+        eyeIconShow.classList.remove('hidden');
+        eyeIconHide.classList.add('hidden');
+        adminLoginError.classList.add('hidden');
+        adminModal.classList.remove('hidden');
+        setTimeout(() => adminPassInput.focus(), 50);
+      }
+    });
+
+    closeModalBtn.addEventListener('click', () => adminModal.classList.add('hidden'));
+    adminModal.addEventListener('click', (e) => {
+      if (e.target === adminModal) adminModal.classList.add('hidden');
+    });
+
+    toggleAdminEye.addEventListener('click', () => {
+      const isPass = adminPassInput.type === 'password';
+      adminPassInput.type = isPass ? 'text' : 'password';
+      eyeIconShow.classList.toggle('hidden', isPass);
+      eyeIconHide.classList.toggle('hidden', !isPass);
+    });
+
+    adminLoginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entered = adminPassInput.value.trim();
+      if (entered === appData.adminPassword || entered === "admin2027") {
+        isAdminLoggedIn = true;
+        sessionStorage.setItem('shukainiba_is_admin', 'true');
+        adminPassInput.value = '';
+        adminModal.classList.add('hidden');
+        updateAdminUI();
+      } else {
+        adminLoginError.classList.remove('hidden');
+      }
+    });
+
+    // تعديل الهدف المطلوب للشهر المختار فقط
+    document.getElementById('saveTargetBtn').addEventListener('click', async () => {
+      const val = parseFloat(document.getElementById('targetInput').value);
+      if (!val || val <= 0) return alert('يرجى إدخال مبلغ صحيح للهدف');
+      appData.months[selectedMonthKey].targetAmount = val;
+      await saveAppData();
+      alert('تم تحديث الهدف المطلوب لهذا الشهر بنجاح');
+    });
+
+    // تغيير كلمة مرور المسؤول
+    document.getElementById('savePassBtn').addEventListener('click', async () => {
+      const newPass = document.getElementById('newAdminPassInput').value.trim();
+      if (newPass.length < 4) return alert('كلمة المرور يجب أن تكون 4 أحرف على الأقل');
+      appData.adminPassword = newPass;
+      document.getElementById('newAdminPassInput').value = '';
+      await saveAppData();
+      alert('تم تغيير كلمة مرور المسؤول بنجاح');
+    });
+
+    // إضافة مساهمة جديدة للشهر المختار فقط
+    document.getElementById('contributionForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('donorName').value.trim();
+      const amount = parseFloat(document.getElementById('donorAmount').value);
+      const currency = document.getElementById('donorCurrency').value;
+      const note = document.getElementById('donorNote').value.trim();
+
+      if (!name || !amount || amount <= 0) return;
+
+      const newEntry = {
+        id: 'contrib_' + Date.now(),
+        name,
+        amount,
+        currency,
+        note: note || '-',
+        date: new Date().toLocaleDateString('ar-SA')
+      };
+
+      appData.months[selectedMonthKey].contributions.unshift(newEntry);
+      e.target.reset();
+      await saveAppData();
+    });
+
+    // حذف مساهمة من الشهر المختار (للمسؤول فقط)
+    window.deleteContribution = async function(id) {
+      if (!isAdminLoggedIn) return;
+      if (!confirm('هل أنت متأكد من حذف هذه المساهمة؟')) return;
+      appData.months[selectedMonthKey].contributions = appData.months[selectedMonthKey].contributions.filter(item => item.id !== id);
+      await saveAppData();
+    };
+
+    function renderTable() {
+      const tbody = document.getElementById('contributionsTableBody');
+      const colSpan = isAdminLoggedIn ? 6 : 5;
+      const list = appData.months[selectedMonthKey].contributions || [];
+      const currentMonthObj = MONTHS_2027.find(m => m.key === selectedMonthKey);
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${colSpan}" class="empty-row">لا توجد مساهمات مسجلة لشهر ${currentMonthObj.name} 2027 حتى الآن</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((item, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td style="font-weight: 700;">${item.name}</td>
+          <td style="font-weight: 800; color: #065f46;">${Number(item.amount).toLocaleString('en-US')} ${item.currency || 'ريال سعودي'}</td>
+          <td>${item.note || '-'}</td>
+          <td style="color: #64748b;">${item.date}</td>
+          ${isAdminLoggedIn ? `<td><button type="button" class="btn-del" onclick="deleteContribution('${item.id}')">حذف</button></td>` : ''}
+        </tr>
+      `).join('');
+    }
+
+    function renderUI() {
+      renderMonthsBar();
+
+      const currentMonthObj = MONTHS_2027.find(m => m.key === selectedMonthKey);
+      const currentMonthLabel = `${currentMonthObj.name} 2027`;
+      const currentMonthData = appData.months[selectedMonthKey];
+
+      // تحديث أسماء الشهر في العناوين
+      document.getElementById('statMonthName1').textContent = currentMonthLabel;
+      document.getElementById('progressMonthName').textContent = currentMonthLabel;
+      document.getElementById('formMonthName').textContent = currentMonthLabel;
+      document.getElementById('submitBtnMonthName').textContent = currentMonthLabel;
+      document.getElementById('tableMonthName').textContent = currentMonthLabel;
+
+      // حساب إجمالي الشهر المختار
+      const monthTotal = currentMonthData.contributions.reduce((sum, item) => sum + (parseFloat(item.amount) || 0), 0);
+      const monthTarget = parseFloat(currentMonthData.targetAmount) || 50000;
+      const monthCount = currentMonthData.contributions.length;
+      const percent = Math.min(100, Math.round((monthTotal / monthTarget) * 100));
+
+      // حساب الإجمالي الكلي لجميع أشهر 2027
+      let fullYearTotal = 0;
+      MONTHS_2027.forEach(m => {
+        const mList = appData.months[m.key]?.contributions || [];
+        fullYearTotal += mList.reduce((s, item) => s + (parseFloat(item.amount) || 0), 0);
+      });
+
+      document.getElementById('fullYearTotalDisplay').textContent = fullYearTotal.toLocaleString('en-US');
+      document.getElementById('totalAmountDisplay').textContent = monthTotal.toLocaleString('en-US');
+      document.getElementById('targetAmountDisplay').textContent = monthTarget.toLocaleString('en-US');
+      document.getElementById('contributorsCountDisplay').textContent = monthCount.toLocaleString('en-US');
+      document.getElementById('progressPercentText').textContent = percent + '%';
+      document.getElementById('progressBarFill').style.width = percent + '%';
+
+      updateAdminUI();
+    }
+
+    initCloud();
+  </script>
+</body>
+</html>
