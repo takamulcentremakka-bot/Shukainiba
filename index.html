@@ -1,125 +1,301 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>علشان بلدك يا مغترب | إعمار الشكينيبة</title>
-<style>
-:root{--ink:#18251f;--muted:#65736b;--green:#176b4b;--gold:#d6a84b;--paper:#f5f7f3;--white:#fff;--line:#e4eae5}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
-header{background:linear-gradient(135deg,#104d38,#1c7955);color:white;padding:34px 18px 58px;text-align:center}
-header .tag{display:inline-block;border:1px solid #ffffff66;border-radius:30px;padding:4px 13px;font-size:13px}
-h1{font-size:clamp(25px,5vw,39px);margin:14px 0 4px}header p{margin:0;color:#e5f1e9}
-main{max-width:980px;margin:-30px auto 50px;padding:0 16px}
-.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 8px 28px #1b3d2a0a}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat small{color:var(--muted);display:block}.stat strong{font-size:clamp(20px,4vw,29px);display:block;color:var(--green);direction:ltr;text-align:right}
-.progress{height:13px;background:#e9eee9;border-radius:20px;overflow:hidden;margin:12px 0 5px}.bar{height:100%;width:0;background:linear-gradient(90deg,#d5a344,#176b4b);border-radius:20px;transition:width .4s}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-h2{font-size:19px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}
-select,input,button{font:inherit;border-radius:10px;padding:10px 12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
-button{cursor:pointer;background:var(--green);color:#fff;border:0;font-weight:bold}button.secondary{background:#edf4ef;color:var(--green)}button.danger{background:#a33b32}
-table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:13px}
-.amount{font-weight:bold;color:var(--green);direction:ltr;text-align:right;white-space:nowrap}
-.empty{text-align:center;padding:25px;color:var(--muted)}
-.admin summary{cursor:pointer;font-weight:bold;color:var(--green)}.admin form{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.admin input,.admin select{flex:1;min-width:140px}
-.hidden{display:none!important}.note{background:#fff8e9;border:1px solid #f1dfb6;border-radius:12px;padding:12px;color:#70551c;font-size:13px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
-@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}th,td{padding:9px 5px;font-size:13px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>علشان بلدك يا مغترب | إعمار الشكينيبة</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #146c43;
+      --primary-dark: #0f5132;
+      --bg: #f4f6f5;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+    body { margin: 0; background-color: var(--bg); color: var(--text); }
+    
+    /* الهيدر */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      text-align: center;
+      padding: 45px 20px 65px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 5px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    header h1 { margin: 0 0 8px; font-size: 32px; font-weight: 800; }
+    header p { margin: 0; font-size: 15px; opacity: 0.9; }
+
+    /* الحاوية الرئيسية */
+    .container {
+      max-width: 850px;
+      margin: -35px auto 40px;
+      padding: 0 16px;
+    }
+
+    /* البطاقات */
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .card-title { font-size: 18px; font-weight: 700; margin: 0; color: var(--primary-dark); }
+    
+    select, input {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+    select:focus, input:focus { border-color: var(--primary); }
+
+    /* الإحصائيات */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .stat-box label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+    .stat-box .value { font-size: 22px; font-weight: 800; color: var(--primary); }
+    .stat-box .value.dark { color: var(--text); }
+
+    /* شريط التقدم */
+    .progress-wrap {
+      background: #e9ecef;
+      border-radius: 10px;
+      height: 12px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .progress-bar {
+      background: var(--primary);
+      height: 100%;
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+    .remaining-text { font-size: 13px; color: var(--muted); text-align: left; }
+
+    /* الجدول */
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { padding: 12px; text-align: right; border-bottom: 1px solid var(--border); font-size: 15px; }
+    th { color: var(--muted); font-weight: 600; font-size: 13px; }
+    .empty-msg { text-align: center; color: var(--muted); padding: 25px 10px; font-size: 14px; }
+
+    /* قسم المسؤول */
+    .admin-toggle {
+      background: none;
+      border: none;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0;
+    }
+    .admin-panel { display: none; margin-top: 18px; padding-top: 18px; border-top: 1px dashed var(--border); }
+    .form-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .form-row input { flex: 1; min-width: 160px; }
+    
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-danger { background: #dc2626; padding: 5px 10px; font-size: 12px; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-secondary { background: #4b5563; }
+
+    .status-badge {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 12px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .status-badge.connected { background: #d1fae5; color: #065f46; }
+
+    /* التذييل */
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    footer strong { color: var(--primary-dark); }
+
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: 1fr; gap: 10px; }
+      header h1 { font-size: 25px; }
+    }
+  </style>
 </head>
 <body>
-<header><span class="tag">مبادرة أهلية شهرية</span><h1>علشان بلدك يا مغترب</h1><p>معاً لإعمار الشكينيبة — مساهمة شهرية تصنع أثراً مستداماً</p></header>
-<main>
-<section class="card">
- <div class="topline"><div><h2>حصيلة المبادرة</h2><div class="muted" id="monthLabel">الشهر الحالي</div></div><select id="monthSelect" aria-label="اختر الشهر"></select></div>
- <div class="stats">
-  <div class="stat"><small>إجمالي المحصل</small><strong id="total">0 ج.س</strong></div>
-  <div class="stat"><small>الهدف الشهري</small><strong id="goal">12,000,000 ج.س</strong></div>
-  <div class="stat"><small>نسبة الإنجاز</small><strong id="percent">0%</strong></div>
- </div>
- <div class="progress"><div class="bar" id="bar"></div></div><div class="muted" id="remaining">المتبقي لتحقيق الهدف: 12,000,000 ج.س</div>
-</section>
-<section class="card">
- <div class="topline"><h2>مساهمات الأعضاء</h2><span class="muted" id="memberCount">0 عضو</span></div>
- <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>اسم العضو</th><th>المساهمة الفعلية</th></tr></thead><tbody id="rows"><tr><td colspan="3" class="empty">جارٍ تحميل البيانات…</td></tr></tbody></table></div>
- <div class="muted" style="margin-top:10px">تُعرض المساهمات المسجلة لهذا الشهر، ويمكن تغيير الشهر من القائمة أعلاه.</div>
-</section>
-<section class="card admin">
- <details>
-  <summary>دخول مسؤول المبادرة</summary>
-  <div id="loginArea"><form id="loginForm"><input id="password" type="password" placeholder="كلمة مرور المسؤول" required><button>دخول</button></form></div>
-  <div id="adminArea" class="hidden">
-   <div class="note">أنت في وضع الإدارة. التعديلات تُحفظ في قاعدة البيانات المشتركة.</div>
-   <h2 style="margin-top:16px">إضافة عضو</h2>
-   <form id="memberForm"><input id="memberName" placeholder="اسم العضو" required><button>إضافة العضو</button></form>
-   <h2>تسجيل مساهمة</h2>
-   <form id="contribForm"><select id="memberPick" required></select><input id="amountInput" type="number" min="1" placeholder="المبلغ بالجنيه السوداني" required><input id="contribMonth" type="month" required><button>حفظ المساهمة</button></form>
-   <h2>الأعضاء</h2><div id="adminMembers"></div>
-   <button class="secondary" id="exportBtn" type="button">تصدير تقرير الشهر CSV</button>
-   <button class="secondary" id="logoutBtn" type="button">تسجيل الخروج</button>
+
+  <header>
+    <div class="badge">مبادرة أهلية شهرية</div>
+    <h1>علشان بلدك يا مغترب</h1>
+    <p>معاً لإعمار الشكينيبة — مساهمة شهرية تصنع أثراً مستداماً</p>
+  </header>
+
+  <div class="container">
+    <!-- بطاقة الحصيلة -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">حصيلة المبادرة</h2>
+          <small style="color: var(--muted);">الشهر الحالي</small>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span id="dbStatus" class="status-badge">جاري الاتصال...</span>
+          <select id="monthSelect"></select>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <label>إجمالي المحصل</label>
+          <div class="value" id="totalCollected">0 ج.س</div>
+        </div>
+        <div class="stat-box">
+          <label>الهدف الشهري</label>
+          <div class="value dark" id="monthlyTarget">12,000,000 ج.س</div>
+        </div>
+        <div class="stat-box">
+          <label>نسبة الإنجاز</label>
+          <div class="value" id="progressPercent">0%</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="remaining-text" id="remainingText">المتبقي لتحقيق الهدف: 12,000,000 ج.س</div>
+    </div>
+
+    <!-- بطاقة مساهمات الأعضاء -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">مساهمات الأعضاء</h2>
+        <span id="membersCount" style="font-size: 13px; color: var(--muted);">0 عضو</span>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 50px;">#</th>
+              <th>اسم العضو</th>
+              <th>المساهمة الفعلية</th>
+              <th id="actionCol" style="display: none; width: 80px;">إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="contributionsBody">
+            <tr><td colspan="3" class="empty-msg">جاري تحميل البيانات...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 12px; color: var(--muted); margin-top: 15px; margin-bottom: 0;">
+        تُعرض المساهمات المسجلة لهذا الشهر، ويمكن تغيير الشهر من القائمة أعلاه.
+      </p>
+    </div>
+
+    <!-- بطاقة دخول المسؤول -->
+    <div class="card">
+      <button class="admin-toggle" id="toggleAdminBtn">◀ دخول مسؤول المبادرة</button>
+
+      <!-- نموذج تسجيل الدخول -->
+      <div class="admin-panel" id="loginPanel">
+        <div class="form-row">
+          <input type="password" id="adminPassword" placeholder="أدخل كلمة مرور المسؤول" autocomplete="current-password" />
+          <button class="btn" id="loginBtn">تسجيل الدخول</button>
+        </div>
+        <small id="loginError" style="color: #dc2626; display: none;">كلمة المرور غير صحيحة!</small>
+      </div>
+
+      <!-- لوحة تحكم المسؤول بعد الدخول -->
+      <div class="admin-panel" id="dashboardPanel">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+          <strong style="color: var(--primary-dark);">لوحة إدارة المساهمات</strong>
+          <button class="btn btn-secondary" id="logoutBtn" style="padding: 5px 12px; font-size: 12px;">تسجيل خروج</button>
+        </div>
+
+        <div class="form-row">
+          <input type="text" id="memberName" placeholder="اسم العضو المساهم" />
+          <input type="number" id="memberAmount" placeholder="المبلغ (ج.س)" />
+          <button class="btn" id="addContributionBtn">إضافة المساهمة</button>
+        </div>
+
+        <div class="form-row" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border);">
+          <input type="number" id="newTargetInput" placeholder="تعديل الهدف الشهري (ج.س)" />
+          <button class="btn btn-secondary" id="updateTargetBtn">تحديث الهدف</button>
+        </div>
+      </div>
+    </div>
   </div>
- </details>
-</section>
-<footer>مبادرة علشان بلدك يا مغترب • إعمار الشكينيبة</footer>
-</main>
-<script>
-const API_URL = "ضع_رابط_تطبيق_Apps_Script_هنا";
-const GOAL = 12000000;
-let state={members:[],contributions:[],month:new Date().toISOString().slice(0,7)};
-let adminToken=sessionStorage.getItem("shuk_admin")||"";
-const $=id=>document.getElementById(id);
-const fmt=n=>Number(n||0).toLocaleString("en-US")+" ج.س";
-function jsonp(params){
- return new Promise((resolve,reject)=>{
-  if(!API_URL.startsWith("https://")) return reject(new Error("لم يتم ربط قاعدة البيانات بعد"));
-  const cb="cb_"+Math.random().toString(36).slice(2);
-  const script=document.createElement("script");const timer=setTimeout(()=>{cleanup();reject(new Error("تعذر الاتصال بقاعدة البيانات"))},12000);
-  function cleanup(){clearTimeout(timer);delete window[cb];script.remove()}
-  window[cb]=data=>{cleanup();resolve(data)};
-  script.src=API_URL+"?"+new URLSearchParams({...params,callback:cb}).toString();
-  script.onerror=()=>{cleanup();reject(new Error("فشل تحميل البيانات"))};document.body.appendChild(script);
- });
-}
-async function load(){
- try{
-  const data=await jsonp({action:"public"});
-  if(!data.ok) throw new Error(data.error||"خطأ في البيانات");
-  state.members=data.members||[];state.contributions=data.contributions||[];
-  render();
- }catch(e){$("rows").innerHTML=`<tr><td colspan="3" class="empty">${e.message}. أكمل إعداد الربط حسب ملف التعليمات.</td></tr>`;}
-}
-function months(){
- const sel=$("monthSelect");const vals=new Set([state.month,...state.contributions.map(x=>x.month)]);
- sel.innerHTML=[...vals].sort().reverse().map(m=>`<option value="${m}">${m}</option>`).join("");
- sel.value=state.month;
-}
-function render(){
- months();const list=state.contributions.filter(x=>x.month===$("monthSelect").value);
- const total=list.reduce((s,x)=>s+Number(x.amount||0),0),pct=Math.min(100,total/GOAL*100);
- $("total").textContent=fmt(total);$("goal").textContent=fmt(GOAL);$("percent").textContent=pct.toFixed(1)+"%";
- $("bar").style.width=pct+"%";$("remaining").textContent="المتبقي لتحقيق الهدف: "+fmt(Math.max(0,GOAL-total));
- $("monthLabel").textContent="شهر "+$("monthSelect").value;$("memberCount").textContent=state.members.length+" عضو";
- const map=new Map(list.map(x=>[String(x.memberId),Number(x.amount)]));
- const sorted=[...state.members].sort((a,b)=>(map.get(String(b.id))||0)-(map.get(String(a.id))||0));
- $("rows").innerHTML=sorted.length?sorted.map((m,i)=>`<tr><td>${i+1}</td><td>${esc(m.name)}</td><td class="amount">${fmt(map.get(String(m.id))||0)}</td></tr>`).join(""):'<tr><td colspan="3" class="empty">لا توجد أسماء مسجلة بعد.</td></tr>';
- renderAdmin();
-}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function renderAdmin(){
- $("memberPick").innerHTML=state.members.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join("");
- $("adminMembers").innerHTML=state.members.map(m=>`<div class="topline" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>${esc(m.name)}</span><button class="danger" type="button" onclick="removeMember('${esc(m.id)}')">حذف</button></div>`).join("");
-}
-async function post(action,extra={}){
- if(!API_URL.startsWith("https://")) throw new Error("أضف رابط Apps Script أولاً");
- await fetch(API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,token:adminToken,...extra})});
- await new Promise(r=>setTimeout(r,900));await load();
-}
-$("monthSelect").addEventListener("change",render);
-$("loginForm").addEventListener("submit",async e=>{e.preventDefault();adminToken=$("password").value;try{const d=await jsonp({action:"auth",password:adminToken});if(!d.ok)throw new Error("كلمة المرور غير صحيحة");sessionStorage.setItem("shuk_admin",adminToken);$("loginArea").classList.add("hidden");$("adminArea").classList.remove("hidden");}catch(err){alert(err.message)}});
-$("memberForm").addEventListener("submit",async e=>{e.preventDefault();try{await post("addMember",{name:$("memberName").value.trim()});$("memberName").value="";}catch(x){alert(x.message)}});
-$("contribForm").addEventListener("submit",async e=>{e.preventDefault();try{await post("saveContribution",{memberId:$("memberPick").value,amount:Number($("amountInput").value),month:$("contribMonth").value});$("amountInput").value="";}catch(x){alert(x.message)}});
-window.removeMember=async id=>{if(confirm("حذف العضو؟ لن تُحذف مساهماته السابقة.")){try{await post("deleteMember",{memberId:id})}catch(e){alert(e.message)}}};
-$("logoutBtn").onclick=()=>{adminToken="";sessionStorage.removeItem("shuk_admin");$("adminArea").classList.add("hidden");$("loginArea").classList.remove("hidden")};
-$("exportBtn").onclick=()=>{const rows=[["الاسم","الشهر","المساهمة بالجنيه السوداني"],...state.contributions.filter(x=>x.month===$("monthSelect").value).map(c=>[state.members.find(m=>String(m.id)===String(c.memberId))?.name||"",c.month,c.amount])];const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="shukainiba-"+$("monthSelect").value+".csv";a.click();URL.revokeObjectURL(a.href)};
-$("contribMonth").value=state.month;load();
-</script>
-</body></html>
+
+  <footer>
+    <div>مبادرة علشان بلدك يا مغترب • إعمار الشكينيبة</div>
+    <div>جميع الحقوق محفوظة لعام 2027 &copy; | توقيع: <strong>مهدي عبدالباقي إبراهيم</strong></div>
+  </footer>
+
+  <!-- مكتبات Firebase -->
+  <script type="module">
+    import { initializeApp } from "https://gstatic.com";
+    import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, where } from "https://gstatic.com";
+
+    // إعدادات قاعدة البيانات (استبدلها بإعدادات مشروعك إذا لزم الأمر)
+    const firebaseConfig = {
+      apiKey: "AIzaSyDummyKeyReplaceWithYours",
+      authDomain: "https://firebaseapp.com",
+      projectId: "index-ba854",
+      storageBucket: "https://appspot.com",
+      messagingSenderId: "123456789",
+      appId: "1:123456789:web:abcdef123456"
+    };
+
+    // كلمة مرور المسؤول (يمكنك تغييرها هنا)
+    const ADMIN_PASS = "2027";
+
+    let db = null;
+    let isCloudConnected = false;
+    let isAdmin = false;
+    let currentTarget = 12000000;
+    let contributions = [];
+
+    // تهيئة الأشهر
+    const monthSelect = document.getElementById("monthSelect");
+    const months = [
